@@ -156,8 +156,10 @@ function showDone() {
 // Event wiring
 // ---------------------------------------------------------------------------
 
-function onGenerationStarted(_type, _options, dryRun) {
+function onGenerationAfterCommands(_type, _options, dryRun) {
     if (dryRun) return; // dry runs are just token counting, not real generation
+    // SillyTavern emits this event before its offline early return.
+    if (SillyTavern.getContext().onlineStatus === 'no_connection') return;
     startLoading();
 }
 
@@ -232,7 +234,7 @@ jQuery(async () => {
     getFaviconLink(); // capture the original favicon early
     await addSettingsUI();
 
-    eventSource.on(event_types.GENERATION_STARTED, onGenerationStarted);
+    eventSource.on(event_types.GENERATION_AFTER_COMMANDS, onGenerationAfterCommands);
     eventSource.on(event_types.GENERATION_ENDED, onGenerationEnded);
     eventSource.on(event_types.GENERATION_STOPPED, onGenerationStopped);
 

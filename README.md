@@ -12,7 +12,7 @@ Tab away to do other things and just glance at the tab — MYTURN tells you when
 
 ## Features
 
-- **Zero core edits.** Uses SillyTavern's official `GENERATION_STARTED` / `GENERATION_ENDED` / `GENERATION_STOPPED` events, so core updates won't break it.
+- **Zero core edits.** Uses SillyTavern's official `GENERATION_AFTER_COMMANDS` / `GENERATION_ENDED` / `GENERATION_STOPPED` events, so core updates won't break it.
 - **No image files.** Icons are drawn on a `<canvas>` at runtime — nothing to ship or get blurry.
 - Works for normal sends, swipes, regenerates, impersonation, and group chats (all go through the same events).
 - **Checkmark persists until you revisit the tab** by default — no guessing whether you missed it. Optionally auto-hide it after X seconds instead.
